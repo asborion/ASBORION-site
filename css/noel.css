@@ -1,0 +1,223 @@
+/* =========================================================
+   Thème de Noël ASBORION (temporaire)
+   Actif seulement quand js/noel.js ajoute la classe "noel" sur <html>
+   (automatique jusqu'au 31 décembre 2026 inclus).
+   Pour tout retirer : supprimer css/noel.css, js/noel.js, images/noel/
+   et leurs balises <link>/<script>, ainsi que la section .noel-offres de l'accueil.
+   ========================================================= */
+
+:root {
+  --noel-or: #e8cfa2;
+  --noel-creme: #fff6ec;
+  --noel-bordeaux: #792d3a;
+  --noel-nuit: #1c1012;
+}
+
+.noel-offres, .noel-bandeau, .noel-badge, .noel-prix { display: none; }
+
+/* ---------- Bandeau sous le menu (toutes les pages) ---------- */
+html.noel .noel-bandeau {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--noel-nuit) url("../images/noel/salon-flou.jpg") center 45% / cover no-repeat;
+  color: var(--noel-creme);
+}
+.noel-bandeau::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(28, 12, 14, 0.72), rgba(60, 24, 26, 0.45) 50%, rgba(28, 12, 14, 0.72));
+}
+.noel-bandeau canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.noel-bandeau__inner {
+  max-width: 72rem; margin: 0 auto; padding: 0.7rem 1.25rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem 1rem; flex-wrap: wrap;
+  font-size: 0.9375rem; text-align: center; text-shadow: 0 1px 6px rgba(25, 8, 10, 0.6);
+}
+.noel-bandeau__texte strong { color: var(--noel-or); font-weight: 600; }
+.noel-bandeau__lien {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.9rem; border-radius: 999px;
+  color: var(--noel-creme); font-weight: 600; font-size: 0.875rem; text-decoration: none;
+  background: linear-gradient(124deg, rgba(255, 240, 220, 0.24), rgba(99, 54, 50, 0.3) 45%, rgba(247, 217, 198, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.55), inset -1px -1px 2px rgba(228, 234, 255, 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+  transition: background 0.3s var(--ease);
+}
+.noel-bandeau__lien:hover { background: rgba(255, 246, 236, 0.22); text-decoration: none; }
+
+/* ---------- Section « Les offres de Noël » (accueil) ---------- */
+html.noel .noel-offres { display: block; padding: 1rem 1rem 3rem; }
+.noel-offres__scene {
+  position: relative; isolation: isolate; overflow: hidden;
+  max-width: 72rem; margin: 0 auto; border-radius: var(--radius);
+  padding: clamp(2rem, 5vw, 4rem);
+  color: var(--noel-creme);
+  background: var(--noel-nuit) url("../images/noel/salon.jpg") center 40% / cover no-repeat;
+  box-shadow: var(--shadow-lift);
+}
+.noel-offres__scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(120% 90% at 85% 75%, rgba(255, 170, 90, 0.18), transparent 60%),
+    linear-gradient(100deg, rgba(24, 10, 12, 0.86) 0%, rgba(34, 15, 17, 0.62) 48%, rgba(28, 12, 14, 0.38) 100%),
+    linear-gradient(180deg, rgba(20, 8, 10, 0.15), rgba(20, 8, 10, 0.55));
+}
+.noel-offres__scene canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.noel-offres__grille { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .noel-offres__grille { grid-template-columns: 1fr 1.15fr; gap: 3rem; } }
+
+.noel-pastille {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 1rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 246, 236, 0.08);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .noel-pastille { font-size: 0.6875rem; letter-spacing: 0.1em; gap: 0.45rem; padding: 0.4rem 0.8rem; }
+  .noel-offres__scene { padding: 1.75rem 1.25rem; }
+  .noel-carte__nom { font-size: 1.5rem; }
+}
+.noel-pastille img { height: 1.1rem; width: auto; margin: -0.2rem -0.1rem; }
+.noel-pastille i { width: 1px; height: 0.9rem; background: rgba(255, 255, 255, 0.45); }
+.noel-titre {
+  margin: 1.25rem 0 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.04em;
+  text-shadow: 0 2px 18px rgba(25, 8, 10, 0.55);
+}
+.noel-titre span { color: var(--noel-or); }
+.noel-offres__intro { margin-top: 1.25rem; max-width: 26rem; font-size: 1.125rem; line-height: 1.5; color: rgba(255, 246, 236, 0.86); }
+
+.noel-cartes { display: grid; gap: 1rem; }
+@media (min-width: 560px) { .noel-cartes { grid-template-columns: 1fr 1fr; } }
+
+/* Carte en verre liquide */
+.noel-carte {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 1.5rem 1.5rem 1.35rem; border-radius: 1.75rem;
+  color: var(--noel-creme); text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow: inset 1px 2px 1px rgba(255, 255, 255, 0.6), inset -1px -2px 1px rgba(228, 234, 255, 0.45), 0 14px 38px rgba(26, 6, 23, 0.35);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.noel-carte::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(124deg, rgba(255, 240, 220, 0.22), rgba(99, 54, 50, 0.3) 35%, rgba(52, 31, 37, 0.42) 72%, rgba(247, 217, 198, 0.2));
+}
+.noel-carte::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 8px 16px -13px #fff, inset 0 -7px 12px -10px #e1e5ff;
+}
+.noel-carte:hover { transform: translate3d(0, -4px, 0); text-decoration: none; }
+.noel-carte__haut { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.noel-carte__nom { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
+.noel-carte__remise {
+  padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 650;
+  background: #fbebd9; color: #37201f; white-space: nowrap; flex-shrink: 0;
+}
+.noel-carte__prix { margin-top: 0.75rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.noel-carte__prix s { color: rgba(255, 246, 236, 0.6); font-size: 1.0625rem; }
+.noel-carte__prix strong { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; color: var(--noel-or); }
+.noel-carte__prix small { font-size: 0.875rem; color: rgba(255, 246, 236, 0.75); }
+.noel-carte__desc { font-size: 0.9375rem; line-height: 1.45; color: rgba(255, 246, 236, 0.82); }
+.noel-carte__cta { margin-top: 0.9rem; font-weight: 600; font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 0.25rem; }
+.noel-carte__cta svg { width: 1rem; height: 1rem; }
+
+.noel-offres__note { margin-top: 2rem; font-size: 0.8125rem; color: rgba(255, 246, 236, 0.66); }
+
+/* ---------- Prix barrés sur les tuiles et les cartes ---------- */
+html.noel .noel-prix { display: inline; }
+html.noel .noel-badge { display: inline-flex; }
+html.noel [data-noel-prix] .noel-prix-normal { text-decoration: line-through; font-weight: 400; opacity: 0.6; }
+.noel-prix { color: var(--noel-bordeaux); font-weight: 700; margin-left: 0.4rem; }
+.noel-badge {
+  white-space: nowrap;
+  align-items: center; gap: 0.3rem; margin-left: 0.5rem; vertical-align: middle;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 650; letter-spacing: 0; line-height: 1.3;
+  background: #fbebd9; color: var(--noel-bordeaux); border: 1px solid #f1d7bf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-carte { transition: none; }
+  .noel-carte:hover { transform: none; }
+}
+
+/* ---------- Tuiles de prix en verre liquide clair (accueil « Ce que je crée » + page Services) ---------- */
+html.noel .noel-zone {
+  position: relative; isolation: isolate; overflow: hidden;
+  max-width: 74.5rem; margin: 0 auto 3rem; border-radius: var(--radius);
+  padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(214, 160, 92, 0.38), transparent 22%),
+    radial-gradient(circle at 88% 12%, rgba(121, 45, 58, 0.22), transparent 24%),
+    radial-gradient(circle at 55% 48%, rgba(232, 207, 162, 0.5), transparent 26%),
+    radial-gradient(circle at 18% 82%, rgba(121, 45, 58, 0.16), transparent 22%),
+    radial-gradient(circle at 82% 78%, rgba(214, 160, 92, 0.34), transparent 24%),
+    radial-gradient(circle at 40% 100%, rgba(52, 95, 66, 0.14), transparent 28%),
+    linear-gradient(180deg, #fbf7f2, #f5ece2);
+}
+@media (max-width: 1220px) { html.noel .noel-zone { margin-inline: 0.75rem; } }
+
+html.noel .noel-zone .tile {
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 250, 244, 0.38) 55%, rgba(255, 245, 235, 0.5));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 1px 2px 1px #fff, inset -1px -2px 2px rgba(222, 205, 190, 0.45), 0 18px 40px -18px rgba(90, 40, 30, 0.28);
+}
+html.noel .noel-zone .tile::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 12px 20px -16px #fff, inset 0 -10px 16px -12px rgba(232, 207, 162, 0.6);
+}
+html.noel .noel-zone .tile--night {
+  background: linear-gradient(135deg, rgba(48, 24, 27, 0.86), rgba(28, 16, 18, 0.9));
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 1px 2px 1px rgba(255, 255, 255, 0.3), 0 18px 40px -18px rgba(40, 10, 15, 0.45);
+}
+html.noel .noel-zone .service-card--featured {
+  border-color: rgba(200, 160, 100, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(200, 160, 100, 0.65), inset 1px 2px 1px #fff, 0 18px 40px -18px rgba(90, 40, 30, 0.3);
+}
+html.noel .noel-zone .service-tile__price,
+html.noel .noel-zone .price,
+html.noel .noel-zone .price-list__price { color: var(--noel-bordeaux); }
+html.noel .noel-zone .tile--night .service-tile__price { color: var(--noel-or); }
+html.noel .noel-zone .service-tile__more { color: var(--noel-bordeaux); }
+html.noel .noel-zone .tile--night .service-tile__more { color: var(--noel-creme); }
+html.noel .noel-zone .checklist .icon { color: #b0853f; }
+html.noel .noel-zone .badge { background: var(--noel-bordeaux); color: #fff6ec; }
+html.noel .noel-zone .btn { background: var(--noel-bordeaux); color: #fff6ec; }
+html.noel .noel-zone .btn:hover { background: #8d3646; filter: none; }
+
+/* ---------- Petit rappel de Noël en bas de page ---------- */
+html.noel .site-footer { position: relative; isolation: isolate; overflow: hidden; }
+html.noel .site-footer::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: url("../images/noel/salon-flou.jpg") center 40% / cover no-repeat;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.35) 55%, transparent);
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.35) 55%, transparent);
+}
+html.noel .site-footer > canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.noel-rappel { display: none; }
+html.noel .noel-rappel {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap;
+  margin-bottom: 2.5rem; padding: 1rem 1.25rem 1rem 1.5rem; border-radius: 1.5rem;
+  color: var(--noel-creme);
+  background: linear-gradient(124deg, rgba(255, 240, 220, 0.16), rgba(99, 54, 50, 0.28) 40%, rgba(52, 31, 37, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 1px 2px 1px rgba(255, 255, 255, 0.35), inset -1px -2px 1px rgba(228, 234, 255, 0.2);
+}
+.noel-rappel__texte { font-size: 0.9375rem; }
+.noel-rappel__texte strong { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; color: var(--noel-creme); }
+.noel-rappel__texte strong span { color: var(--noel-or); }
+html.noel .site-footer .noel-rappel a { color: var(--noel-creme); }

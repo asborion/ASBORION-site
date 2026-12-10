@@ -16,6 +16,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;display=swap" rel="stylesheet"/>
 <link href="../css/style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/noel.css">
+<script src="../js/noel.js"></script>
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <link href="../images/apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -60,6 +62,34 @@
 </div>
 </div>
 </section>
+<!-- Christmas (temporary, see css/noel.css) -->
+<section class="noel-offres" id="offres-noel" aria-labelledby="noel-titre">
+<div class="noel-offres__scene" data-neige="70">
+<div class="noel-offres__grille">
+<div>
+<p class="noel-pastille"><img src="../images/logo-etoile-clair.png" alt="" width="199" height="220">ASBORION<i></i>Christmas offers</p>
+<h2 class="noel-titre" id="noel-titre">Christmas<br><span>offers</span></h2>
+<p class="noel-offres__intro">A small gift to launch your website before the new year. Valid for any quote request sent by December 31.</p>
+</div>
+<div class="noel-cartes">
+<a class="noel-carte" href="contact.html">
+<span class="noel-carte__haut"><span class="noel-carte__nom">Essential</span><span class="noel-carte__remise">−€41</span></span>
+<span class="noel-carte__prix"><small>from</small><s>€390</s><strong>€349</strong></span>
+<span class="noel-carte__desc">A clear, effective page to get started.</span>
+<span class="noel-carte__cta">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+</a>
+<a class="noel-carte" href="contact.html">
+<span class="noel-carte__haut"><span class="noel-carte__nom">Business website</span><span class="noel-carte__remise">−€71</span></span>
+<span class="noel-carte__prix"><small>from</small><s>€790</s><strong>€719</strong></span>
+<span class="noel-carte__desc">A fast, elegant website that showcases your business.</span>
+<span class="noel-carte__cta">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+</a>
+</div>
+</div>
+<p class="noel-offres__note">Offer limited to the Essential and Business website packages, for quotes requested before December 31, 2026. Photo: Addy Mae, Unsplash.</p>
+</div>
+</section>
+
 <!-- Engagements -->
 <section class="section">
 <div class="container container--md">
@@ -72,7 +102,7 @@
 </div>
 </section>
 <!-- Services -->
-<section class="section tiles-wrap">
+<section class="section tiles-wrap noel-zone">
 <div class="container--lg" style="margin:0 auto">
 <div class="section-title reveal">
 <h2 class="headline h-lg">What I build.</h2>
@@ -81,13 +111,13 @@
 </div>
 <div class="grid-2">
           <a href="services.html" class="tile lift service-tile reveal">
-            <p class="service-tile__price">from €390</p>
+            <p class="service-tile__price" data-noel-prix>from <span class="noel-prix-normal">€390</span><span class="noel-prix">€349</span><span class="noel-badge">Christmas</span></p>
             <h3 class="headline">Essential</h3>
             <p class="service-tile__short">A clear, effective page to get started.</p>
             <span class="service-tile__more">Learn more <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
           </a>
           <a href="services.html" class="tile lift service-tile reveal">
-            <p class="service-tile__price">from €790</p>
+            <p class="service-tile__price" data-noel-prix>from <span class="noel-prix-normal">€790</span><span class="noel-prix">€719</span><span class="noel-badge">Christmas</span></p>
             <h3 class="headline">Business website</h3>
             <p class="service-tile__short">A fast, elegant website that showcases your business.</p>
             <span class="service-tile__more">Learn more <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span>
