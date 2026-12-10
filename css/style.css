@@ -484,10 +484,11 @@ input[type="file"].input { padding: .6rem; }
 .terms-note a { color: var(--primary); }
 .terms-note a:hover { text-decoration: underline; }
 
-/* Logo en code : étoile + nom */
+/* Logo : étoile + nom découpés dans la photo de profil Instagram (images/logo-*.png) */
 .logo { gap: 0.5rem; color: var(--foreground); font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
 .logo:hover { text-decoration: none; }
-.logo__star { width: 1.2em; height: 1.2em; flex-shrink: 0; margin-left: -0.15em; }
+.logo .logo__star { width: auto; height: 2.2em; max-width: none; flex-shrink: 0; margin: -0.5em -0.1em -0.5em -0.3em; }
+.logo .logo__name { width: auto; height: 0.62em; max-width: none; flex-shrink: 0; }
 
 /* Pied de page sombre */
 .site-footer { background: var(--night); color: var(--night-muted); }
