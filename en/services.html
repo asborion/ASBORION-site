@@ -16,6 +16,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;display=swap" rel="stylesheet"/>
 <link href="../css/style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/noel.css">
+<script src="../js/noel.js"></script>
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link href="../images/favicon.png" rel="icon" type="image/png"/>
 <link href="../images/apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -28,7 +30,7 @@
 <header class="site-header">
 <div class="site-header__inner">
 <a class="logo" href="index.html" aria-label="ASBORION, home">
-<svg class="logo__star" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 3.84 L52.37 43.63 L75.38 48 L52.37 52.37 L48 92.16 L43.63 52.37 L20.62 48 L43.63 43.63 Z"/></svg><span class="logo__text">ASBORION</span>
+<img class="logo__star" src="../images/logo-etoile.png" alt="" width="199" height="220"><img class="logo__name" src="../images/logo-nom.png" alt="" width="506" height="52">
 </a>
 <nav aria-label="Main navigation" class="nav">
 <a aria-current="page" href="services.html">Services</a>
@@ -45,7 +47,7 @@
 <p class="lead">Every project starts with a free call, followed by a detailed quote with no surprises.</p>
 <p class="muted currency-note">Prices in EUR. Quotes available in AUD.</p>
 </section>
-<section class="tiles-wrap" style="padding-bottom:4rem">
+<section class="tiles-wrap noel-zone" style="padding-bottom:4rem">
 <div class="container--lg" style="margin:0 auto">
 <div class="grid-2">
           <article class="tile service-card reveal">
@@ -59,7 +61,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Basic SEO</li>
             </ul>
             <div class="service-card__footer">
-              <p class="price">from €390</p>
+              <p class="price" data-noel-prix>from <span class="noel-prix-normal">€390</span><span class="noel-prix">€349</span><span class="noel-badge">Christmas</span></p>
               <a href="contact.html" class="btn">Get a quote</a>
             </div>
           </article>
@@ -74,7 +76,7 @@
               <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Basic SEO</li>
             </ul>
             <div class="service-card__footer">
-              <p class="price">from €790</p>
+              <p class="price" data-noel-prix>from <span class="noel-prix-normal">€790</span><span class="noel-prix">€719</span><span class="noel-badge">Christmas</span></p>
               <a href="contact.html" class="btn">Get a quote</a>
             </div>
           </article>
@@ -147,7 +149,7 @@
 <div class="site-footer__inner">
 <div class="site-footer__grid">
 <div class="site-footer__col">
-<strong class="logo logo--footer"><svg class="logo__star" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 3.84 L52.37 43.63 L75.38 48 L52.37 52.37 L48 92.16 L43.63 52.37 L20.62 48 L43.63 43.63 Z"/></svg><span class="logo__text">ASBORION</span></strong>
+<strong class="logo logo--footer"><img class="logo__star" src="../images/logo-etoile-clair.png" alt="" width="199" height="220"><img class="logo__name" src="../images/logo-nom-clair.png" alt="ASBORION" width="506" height="52"></strong>
 <p>Freelance web developer. Business websites, e-commerce and custom web apps.</p>
 </div>
 <div class="site-footer__col">
