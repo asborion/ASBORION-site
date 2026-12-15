@@ -151,15 +151,38 @@
 <div class="section-title reveal">
 <h2 class="headline h-lg">My projects.</h2>
 </div>
-<div class="grid-2">
-<a class="tile lift project-tile project-tile--wide span-2 reveal" href="realisations.html">
+<div class="carousel reveal" data-carousel>
+<div class="carousel__track" tabindex="0" aria-label="Projects, scroll sideways">
+<a class="tile lift project-tile carousel__slide" href="realisations.html#sel-et-braise">
+<div class="project-tile__text">
+<p class="eyebrow">Sample site · Restaurant</p>
+<h3 class="headline">Sel &amp; Braise</h3>
+<p class="muted">Restaurant website: tabbed menu, dish of the day, live opening hours and online booking.</p>
+</div>
+<img src="../images/projet-sel-et-braise.jpg?v=20261215" alt="Home page of the Sel &amp; Braise sample site" width="1024" height="768" loading="lazy">
+</a>
+<a class="tile lift project-tile carousel__slide" href="realisations.html#pulse">
+<div class="project-tile__text">
+<p class="eyebrow">Sample site · Product page</p>
+<h3 class="headline">PULSE</h3>
+<p class="muted">Sales page for a sports shaker: product video, colour picker and ordering.</p>
+</div>
+<img src="../images/projet-pulse.jpg?v=20261215" alt="Home page of the PULSE sample site" width="1024" height="768" loading="lazy">
+</a>
+<a class="tile lift project-tile carousel__slide" href="realisations.html#fitzone">
 <div class="project-tile__text">
 <p class="eyebrow">Web app · Personal project</p>
 <h3 class="headline">FitZone</h3>
 <p class="muted">Fitness coaching platform: training programs, workout tracking, messaging and appointment booking.</p>
 </div>
-<img alt="Home page of the FitZone app" height="768" loading="lazy" src="../images/projet-fitzone.jpg?v=20261215" width="1024"/>
+<img src="../images/projet-fitzone.jpg?v=20261215" alt="Home page of the FitZone app" width="1024" height="768" loading="lazy">
 </a>
+</div>
+<div class="carousel__nav">
+<button type="button" class="carousel__btn" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div class="carousel__dots" aria-hidden="true"></div>
+<button type="button" class="carousel__btn" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
 </div>
 </div>
 </section>

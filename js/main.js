@@ -5,6 +5,7 @@
    3. Formulaire de contact (Netlify Forms, sinon messagerie pré-remplie)
    4. Formulaire d'avis
    5. Affichage des avis validés (fichier avis.json)
+   6. Carrousel des projets (accueil)
    ========================================================== */
 
 // Adresse qui reçoit les demandes de devis
@@ -256,3 +257,45 @@ function setupReviewsList() {
     })
     .catch(() => {});
 }
+
+
+/* ---------- 6. Carrousel des projets (accueil) ---------- */
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector(".carousel__track");
+  const slides = Array.from(track.children);
+  const dots = carousel.querySelector(".carousel__dots");
+  const [prev, next] = carousel.querySelectorAll(".carousel__btn");
+  slides.forEach(() => dots.appendChild(document.createElement("span")));
+
+  // Indice de la diapositive la plus proche du centre
+  const current = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, gap = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+      if (d < gap) { gap = d; best = i; }
+    });
+    return best;
+  };
+  const go = (i) => {
+    const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
+    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2 });
+  };
+  const update = () => {
+    const i = current();
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle("is-active", k === i));
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  };
+
+  prev.addEventListener("click", () => go(current() - 1));
+  next.addEventListener("click", () => go(current() + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+  });
+  let raf;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});
