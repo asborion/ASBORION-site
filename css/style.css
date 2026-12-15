@@ -559,3 +559,93 @@ input[type="file"].input { padding: .6rem; }
 .carousel__dots { display: flex; gap: 0.5rem; }
 .carousel__dots span { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--border); transition: width 0.35s var(--ease), background 0.35s; }
 .carousel__dots span.is-active { width: 1.5rem; background: var(--foreground); }
+
+/* ---------- Démos en vidéo (défilement automatique) ---------- */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee__track { display: flex; gap: 1rem; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 60s linear infinite; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 0.5rem)); } }
+.reel { width: 15rem; flex-shrink: 0; }
+.reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 1.5rem; background: var(--night); box-shadow: var(--shadow-soft); }
+.reel p { margin: 0.875rem 0.25rem 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.reel strong { font-size: 1rem; font-weight: 600; }
+.reel span { font-size: 0.875rem; color: var(--muted); }
+@media (min-width: 768px) { .reel { width: 17rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { animation: none; padding-inline: 1rem; }
+}
+
+/* ---------- Formulaire de contact par étapes ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.steps__head { display: flex; flex-direction: column; gap: 0.625rem; }
+.steps__count { margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.steps__bar { height: 4px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.steps__bar span { display: block; height: 100%; width: 20%; border-radius: inherit; background: var(--primary); transition: width 0.45s var(--ease); }
+.step { display: flex; flex-direction: column; gap: 1.25rem; animation: step-in 0.4s var(--ease); }
+.step[hidden] { display: none; }
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } }
+.form .step__title { margin-bottom: 0.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; outline: none; }
+.step__hint { margin: -0.25rem 0 0.25rem; color: var(--muted); }
+.form--steps { scroll-margin-top: 6rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices--list { flex-direction: column; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span { display: flex; flex-direction: column; gap: 0.125rem; padding: 0.625rem 1.125rem; border: 1px solid #c7c7cc; border-radius: 999px; background: var(--background); font-size: 0.9375rem; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+.choice strong { font-weight: 500; }
+.choice--big span { padding: 0.875rem 1.25rem; border-radius: 1rem; }
+.choice--big strong { font-weight: 600; }
+.choice small { font-size: 0.875rem; color: var(--muted); }
+.choice:hover span { border-color: rgba(29, 29, 31, 0.4); }
+.choice input:checked + span { border-color: var(--primary); background: var(--accent); color: var(--primary); }
+.choice input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.choices.is-invalid .choice span { border-color: #e30000; }
+.step__nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
+.step__nav .btn { height: 3rem; padding: 0 1.75rem; font-size: 1rem; }
+.step__nav .btn:last-child { margin-left: auto; }
+.btn--ghost { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1px #c7c7cc; }
+.btn--ghost:hover { filter: none; background: var(--surface); }
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } .steps__bar span { transition: none; } }
+
+/* ---------- Fond coloré flou et cartes en verre ---------- */
+.mesh { position: relative; isolation: isolate; }
+.mesh::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 12% 22%, #ffd3b6 0, transparent 70%),
+    radial-gradient(42% 52% at 88% 14%, #d9d2ff 0, transparent 70%),
+    radial-gradient(48% 58% at 72% 88%, #c6e2ff 0, transparent 70%),
+    radial-gradient(34% 44% at 22% 86%, #ffd0e4 0, transparent 70%);
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.mesh--form::before {
+  inset: -2rem 0 0;
+  background:
+    radial-gradient(42% 46% at 14% 26%, #ffc29a 0, transparent 72%),
+    radial-gradient(44% 50% at 86% 20%, #c8bdff 0, transparent 72%),
+    radial-gradient(50% 52% at 64% 86%, #a9d2ff 0, transparent 72%),
+    radial-gradient(30% 36% at 26% 80%, #ffc0da 0, transparent 72%);
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+.mesh--form .form.glass { background: rgba(255, 255, 255, 0.42); }
+.tile.glass, .glass {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 40px rgba(40, 40, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.reel.glass { padding: 0.625rem 0.625rem 0.875rem; border-radius: 2rem; }
+.reel.glass video { border-radius: 1.5rem; box-shadow: none; }
+.reel.glass p { margin: 0.75rem 0.5rem 0; }
+.mesh .marquee { padding-block: 0.5rem 1rem; }
+.glass .input { background: rgba(255, 255, 255, 0.85); }
+.glass .choice span { background: rgba(255, 255, 255, 0.7); }
+.glass .steps__bar { background: rgba(255, 255, 255, 0.7); }
+.glass .carousel__btn, .mesh .carousel__btn { background: rgba(255, 255, 255, 0.7); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tile.glass, .glass { background: rgba(255, 255, 255, 0.88); }
+}

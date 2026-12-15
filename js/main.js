@@ -6,6 +6,7 @@
    4. Formulaire d'avis
    5. Affichage des avis validés (fichier avis.json)
    6. Carrousel des projets (accueil)
+   7. Démos en vidéo qui défilent toutes seules
    ========================================================== */
 
 // Adresse qui reçoit les demandes de devis
@@ -16,6 +17,9 @@ const LANG = document.documentElement.lang.startsWith("en") ? "en" : "fr";
 const MESSAGES = {
   fr: {
     missing: "Merci de remplir votre nom, un email valide et votre message.",
+    pick: "Choisissez une réponse pour continuer.",
+    missingMessage: "Dites-m’en un peu plus sur votre projet pour continuer.",
+    missingContact: "Merci d’indiquer votre nom et un email valide.",
     mailOpen: "Votre messagerie s'ouvre avec la demande pré-remplie.",
     sent: "Merci ! Votre demande est bien envoyée. Je vous réponds sous 48h.",
     needComment: "Merci de saisir votre commentaire.",
@@ -28,6 +32,9 @@ const MESSAGES = {
   },
   en: {
     missing: "Please enter your name, a valid email and your message.",
+    pick: "Pick an answer to continue.",
+    missingMessage: "Tell me a little about your project to continue.",
+    missingContact: "Please enter your name and a valid email.",
     mailOpen: "Your email app is opening with your request pre-filled.",
     sent: "Thank you! Your request has been sent. I'll reply within 48 hours.",
     needComment: "Please enter your comment.",
@@ -94,52 +101,102 @@ function showToast(message, type = "success") {
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 4000);
 }
 
-/* ---------- 3. Formulaire de contact ---------- */
+/* ---------- 3. Formulaire de contact (une question par étape) ---------- */
 function setupContactForm() {
   const form = document.querySelector("#contact-form");
   if (!form) return;
 
-  // Choix du type de projet
-  const chips = form.querySelectorAll(".chip");
-  const typeInput = form.querySelector("#project-type");
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
-      chip.setAttribute("aria-pressed", "true");
-      typeInput.value = chip.dataset.value;
+  const steps = Array.from(form.querySelectorAll(".step"));
+  const current = form.querySelector("[data-current]");
+  const bar = form.querySelector("[data-bar]");
+  let index = 0;
+
+  const show = (i) => {
+    steps[index].hidden = true;
+    index = i;
+    steps[index].hidden = false;
+    current.textContent = index + 1;
+    bar.style.width = ((index + 1) / steps.length) * 100 + "%";
+    steps[index].querySelector(".step__title").focus({ preventScroll: true });
+    form.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+
+  // Une étape est valide si ses choix obligatoires et ses champs requis sont remplis
+  const validate = (step) => {
+    const group = step.querySelector('.choices input[type="radio"]');
+    if (group && step.dataset.step !== "2" && !step.querySelector("input:checked")) {
+      step.querySelector(".choices").classList.add("is-invalid");
+      showToast(t("pick"), "error");
+      return false;
+    }
+    if (step.dataset.step === "2" && !step.querySelector("input:checked") && !form.querySelector("#date").value) {
+      step.querySelector(".choices").classList.add("is-invalid");
+      showToast(t("pick"), "error");
+      return false;
+    }
+    const bad = Array.from(step.querySelectorAll(".input")).filter((input) => {
+      const v = input.value.trim();
+      if (input.required && !v) return true;
+      return input.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    });
+    if (bad.length) {
+      bad.forEach((input) => input.setAttribute("aria-invalid", "true"));
+      bad[0].focus();
+      showToast(t(step.dataset.step === "5" ? "missingContact" : "missingMessage"), "error");
+      return false;
+    }
+    return true;
+  };
+
+  form.querySelectorAll("[data-next]").forEach((btn) =>
+    btn.addEventListener("click", () => { if (validate(steps[index])) show(index + 1); })
+  );
+  form.querySelectorAll("[data-back]").forEach((btn) =>
+    btn.addEventListener("click", () => show(index - 1))
+  );
+
+  // Un choix unique fait passer à l'étape suivante tout seul
+  form.querySelectorAll('.choices input[type="radio"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      radio.closest(".choices").classList.remove("is-invalid");
+      const step = radio.closest(".step");
+      if (step.dataset.step === "2") form.querySelector("#date").value = "";
+      setTimeout(() => { if (steps[index] === step) show(index + 1); }, 280);
     });
   });
+  form.querySelector("#date").addEventListener("change", () => {
+    form.querySelectorAll('input[name="delai"]').forEach((r) => { r.checked = false; });
+    form.querySelector('[data-step="2"] .choices').classList.remove("is-invalid");
+  });
 
-  // Retire l'erreur dès que l'on retape
+  // Retire l'erreur dès que l'on retape ; Entrée passe à la suite
   form.querySelectorAll(".input").forEach((input) => {
     input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
+    if (input.tagName === "INPUT") {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && index < steps.length - 1) {
+          e.preventDefault();
+          if (validate(steps[index])) show(index + 1);
+        }
+      });
+    }
   });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const budget = String(data.get("budget") || "").trim();
-    const projectType = String(data.get("projectType") || "").trim();
-
-    const missing = [];
-    if (!name) missing.push("name");
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push("email");
-    if (!message) missing.push("message");
-
-    if (missing.length) {
-      missing.forEach((id) => form.querySelector("#" + id).setAttribute("aria-invalid", "true"));
-      form.querySelector("#" + missing[0]).focus();
-      showToast(t("missing"), "error");
-      return;
+    if (index < steps.length - 1) { if (validate(steps[index])) show(index + 1); return; }
+    for (let i = 0; i < steps.length; i++) {
+      if (!validate(steps[i])) { if (i !== index) show(i); return; }
     }
 
-    const subject = `Demande de devis — ${projectType}`;
+    const data = new FormData(form);
+    const get = (k) => String(data.get(k) || "").trim();
+    const when = get("date") || get("delai");
+    const subject = `Demande de devis — ${get("projectType")}`;
     const body =
-      `Nom : ${name}\nEmail : ${email}\nType de projet : ${projectType}\n` +
-      `Budget : ${budget || t("unspecified")}\n\n${message}`;
+      `Nom : ${get("name")}\nEmail : ${get("email")}\nTéléphone : ${get("phone") || t("unspecified")}\n` +
+      `Type de projet : ${get("projectType")}\nPour quand : ${when || t("unspecified")}\n` +
+      `Budget : ${get("budget") || t("unspecified")}\n\n${get("message")}`;
     const openMail = () => {
       window.location.href =
         `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -157,8 +214,7 @@ function setupContactForm() {
       .then((response) => {
         if (!response.ok) throw new Error("Envoi impossible");
         form.reset();
-        chips.forEach((c, i) => c.setAttribute("aria-pressed", i === 0 ? "true" : "false"));
-        typeInput.value = chips[0].dataset.value;
+        show(0);
         showToast(t("sent"));
       })
       .catch(openMail)
@@ -298,4 +354,30 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
   window.addEventListener("resize", update);
   update();
+});
+
+/* ---------- 7. Démos en vidéo qui défilent toutes seules ---------- */
+document.querySelectorAll("[data-marquee]").forEach((marquee) => {
+  const track = marquee.querySelector(".marquee__track");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Liste doublée pour une boucle sans à-coup
+  if (!still) {
+    Array.from(track.children).forEach((item) => {
+      const copy = item.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      track.appendChild(copy);
+    });
+  }
+
+  // Les vidéos ne tournent que lorsqu'elles sont à l'écran
+  const videos = track.querySelectorAll("video");
+  if (!("IntersectionObserver" in window)) { videos.forEach((v) => v.play().catch(() => {})); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.2 });
+  videos.forEach((v) => io.observe(v));
 });
