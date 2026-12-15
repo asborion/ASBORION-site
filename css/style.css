@@ -542,3 +542,20 @@ input[type="file"].input { padding: .6rem; }
 .service-card--featured.reveal.is-visible:hover {
   box-shadow: inset 0 0 0 2px var(--primary), var(--shadow-lift);
 }
+
+/* ---------- Carrousel des projets (accueil) ---------- */
+.carousel__track { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 0.5rem; }
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: var(--radius); }
+.carousel__slide { flex: 0 0 88%; scroll-snap-align: center; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.carousel__slide img { margin-top: auto; padding-top: 1.5rem; }
+@media (min-width: 768px) { .carousel__slide { flex-basis: 72%; } .carousel__slide h3 { font-size: 3rem; } }
+.carousel__nav { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.75rem; }
+.carousel__btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--surface); color: var(--foreground); display: grid; place-items: center; cursor: pointer; transition: background 0.25s, opacity 0.25s; }
+.carousel__btn:hover { background: #e8e8ed; }
+.carousel__btn:disabled { opacity: 0.35; cursor: default; }
+.carousel__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.carousel__btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.carousel__dots { display: flex; gap: 0.5rem; }
+.carousel__dots span { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--border); transition: width 0.35s var(--ease), background 0.35s; }
+.carousel__dots span.is-active { width: 1.5rem; background: var(--foreground); }
