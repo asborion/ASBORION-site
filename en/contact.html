@@ -53,44 +53,98 @@
 <h1 class="headline h-xl">Let's talk about your project.</h1>
 <p class="lead">Reply within 48 hours, with a first estimate. Free, no commitment.</p>
 </section>
-<section class="tiles-wrap" style="padding-bottom:6rem">
-<form class="tile form container--sm" data-netlify="true" id="contact-form" method="POST" name="contact" netlify-honeypot="bot-field" novalidate="" style="margin:0 auto">
-<input name="form-name" type="hidden" value="contact"/>
-<input name="langue" type="hidden" value="en"/>
-<p aria-hidden="true" class="hp-field"><label>Do not fill in: <input autocomplete="off" name="bot-field" tabindex="-1"/></label></p>
-<div class="form__row">
-<div class="field">
-<label for="name">Name</label>
-<input autocomplete="name" class="input" id="name" maxlength="100" name="name" required=""/>
-</div>
-<div class="field">
-<label for="email">Email</label>
-<input autocomplete="email" class="input" id="email" maxlength="255" name="email" required="" type="email"/>
-</div>
-</div>
-<fieldset>
-<legend>Project type</legend>
-<input id="project-type" name="projectType" type="hidden" value="Essentiel"/>
-<div class="chips">
-            <button type="button" class="chip" data-value="Essentiel" aria-pressed="true">Essential</button>
-            <button type="button" class="chip" data-value="Site vitrine" aria-pressed="false">Business website</button>
-            <button type="button" class="chip" data-value="Boutique" aria-pressed="false">Store</button>
-            <button type="button" class="chip" data-value="Sur mesure" aria-pressed="false">Custom</button>
-            <button type="button" class="chip" data-value="Maintenance" aria-pressed="false">Maintenance</button>
+<section class="tiles-wrap mesh mesh--form" style="padding-bottom:6rem">
+<form class="tile glass form form--steps container--sm" data-netlify="true" id="contact-form" method="POST" name="contact" netlify-honeypot="bot-field" novalidate="" style="margin:0 auto">
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="langue" value="en">
+        <p class="hp-field" aria-hidden="true"><label>Do not fill in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="steps__head" aria-live="polite">
+          <p class="steps__count"><span data-step-label>Step</span> <span data-current>1</span> of 5</p>
+          <div class="steps__bar" aria-hidden="true"><span data-bar></span></div>
+        </div>
+        <fieldset class="step" data-step="1">
+          <legend class="step__title" tabindex="-1">What do you need?</legend>
+          <p class="step__hint">Pick what sounds most like your project.</p>
+          <div class="choices choices--list">
+            <label class="choice choice--big"><input type="radio" name="projectType" value="Essentiel"><span><strong>Essential</strong><small>A simple, effective site, online fast</small></span></label>
+            <label class="choice choice--big"><input type="radio" name="projectType" value="Site vitrine"><span><strong>Business website</strong><small>Present your business and attract clients</small></span></label>
+            <label class="choice choice--big"><input type="radio" name="projectType" value="Boutique"><span><strong>Online store</strong><small>Sell your products online</small></span></label>
+            <label class="choice choice--big"><input type="radio" name="projectType" value="Sur mesure"><span><strong>Custom</strong><small>An app or a specific tool</small></span></label>
+            <label class="choice choice--big"><input type="radio" name="projectType" value="Maintenance"><span><strong>Maintenance</strong><small>Improve or look after an existing site</small></span></label>
           </div>
-</fieldset>
-<div class="field">
-<label for="budget">Estimated budget (optional)</label>
-<input class="input" id="budget" maxlength="50" name="budget" placeholder="e.g. €2,000"/>
-</div>
-<div class="field">
-<label for="message">Your project</label>
-<textarea class="input" id="message" maxlength="2000" name="message" placeholder="Tell me about your business, your goals and your timeline…" required="" rows="6"></textarea>
-</div>
-<button class="btn btn--lg btn--block" type="submit">Send request</button>
-<p class="form__consent">Your details are only used to reply to your request. <a href="mentions-legales.html#donnees">Learn more</a></p>
-<p class="form__note">Or email me directly at <a href="mailto:contact@asborion.com">contact@asborion.com</a></p>
-</form>
+          <div class="step__nav">
+            
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="2" hidden>
+          <legend class="step__title" tabindex="-1">When do you need it?</legend>
+          <p class="step__hint">A rough idea of when the site should go live.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="delai" value="Dès que possible"><span><strong>As soon as possible</strong></span></label>
+            <label class="choice"><input type="radio" name="delai" value="Dans le mois"><span><strong>Within a month</strong></span></label>
+            <label class="choice"><input type="radio" name="delai" value="D’ici 1 à 3 mois"><span><strong>In 1 to 3 months</strong></span></label>
+            <label class="choice"><input type="radio" name="delai" value="Pas de date précise"><span><strong>No set date</strong></span></label>
+          </div>
+          <div class="field">
+            <label for="date">Or a specific date (optional)</label>
+            <input id="date" name="date" type="date" class="input">
+          </div>
+          <div class="step__nav">
+            <button type="button" class="btn btn--ghost" data-back>Back</button>
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="3" hidden>
+          <legend class="step__title" tabindex="-1">What budget do you have in mind?</legend>
+          <p class="step__hint">A range is enough, it helps me suggest the right plan.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="budget" value="Moins de 500 €"><span><strong>Under €500</strong></span></label>
+            <label class="choice"><input type="radio" name="budget" value="500 à 1 500 €"><span><strong>€500 to €1,500</strong></span></label>
+            <label class="choice"><input type="radio" name="budget" value="1 500 à 3 000 €"><span><strong>€1,500 to €3,000</strong></span></label>
+            <label class="choice"><input type="radio" name="budget" value="Plus de 3 000 €"><span><strong>Over €3,000</strong></span></label>
+            <label class="choice"><input type="radio" name="budget" value="Je ne sais pas encore"><span><strong>Not sure yet</strong></span></label>
+          </div>
+          <div class="step__nav">
+            <button type="button" class="btn btn--ghost" data-back>Back</button>
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="4" hidden>
+          <legend class="step__title" tabindex="-1">Tell me about your project.</legend>
+          <p class="step__hint">Your business, your goals, what you like on other websites…</p>
+          <div class="field">
+            <label for="message" class="visually-hidden">Tell me about your project.</label>
+            <textarea id="message" name="message" class="input" required maxlength="2000" rows="6" placeholder="E.g. I run a restaurant and would like customers to see the menu and book a table."></textarea>
+          </div>
+          <div class="step__nav">
+            <button type="button" class="btn btn--ghost" data-back>Back</button>
+            <button type="button" class="btn" data-next>Continue</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="5" hidden>
+          <legend class="step__title" tabindex="-1">How can I reach you?</legend>
+          <p class="step__hint">I reply within 48 hours with a first estimate, free and with no commitment.</p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" class="input" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" class="input" required maxlength="255" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" class="input" maxlength="30" autocomplete="tel">
+          </div>
+          <p class="form__consent">Your details are only used to reply to your request. <a href="mentions-legales.html#donnees">Learn more</a></p>
+          <div class="step__nav">
+            <button type="button" class="btn btn--ghost" data-back>Back</button>
+            <button type="submit" class="btn">Send request</button>
+          </div>
+        </fieldset>
+        <p class="form__note">Or email me directly at <a href="mailto:contact@asborion.com">contact@asborion.com</a></p>
+      </form>
 </section>
 </main>
 <footer class="site-footer">
